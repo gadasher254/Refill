@@ -1,0 +1,126 @@
+/* =========================================================================
+   Drinks Depot Manager — Desktop Theme (Bootstrap 5 override addon)
+   Load this AFTER bootstrap.min.css:
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/desktop-theme.css') }}">
+   This does NOT redefine .btn/.modal/.card from scratch — it retunes
+   Bootstrap's own variables and a handful of its selectors, so every
+   existing template (which already uses btn/btn-primary/card/modal/table)
+   picks up the desktop look with zero markup changes.
+   ========================================================================= */
+
+:root {
+  /* Fluent/Win11-inspired palette, mapped onto Bootstrap's own variables */
+  --bs-primary: #0F6CBD;
+  --bs-primary-rgb: 15, 108, 189;
+  --bs-primary-text-emphasis: #0F6CBD;
+  --bs-danger: #C42B1C;
+  --bs-danger-rgb: 196, 43, 28;
+  --bs-success: #107C10;
+  --bs-warning: #9D5D00;
+  --bs-secondary: #605E5C;
+
+  --bs-body-bg: #F3F3F3;         /* Win11 Mica canvas, not stark white */
+  --bs-body-color: #201F1E;
+  --bs-border-color: #E1E1E1;
+
+  --bs-border-radius: 4px;       /* Win11 radius, not web-default 8-12px */
+  --bs-border-radius-sm: 2px;
+  --bs-border-radius-lg: 6px;
+
+  --bs-body-font-family: "Segoe UI Variable", "Segoe UI", -apple-system, "Helvetica Neue", sans-serif;
+  --bs-body-font-size: 13px;
+
+  --dd-font-mono: "Cascadia Mono", "Consolas", monospace;
+}
+
+body {
+  background: var(--bs-body-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Cards/panels: hairline border does the separating, shadow is a whisper —
+   this one change is most of what makes it read as "desktop app" not "web page" */
+.card {
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  border-color: var(--bs-border-color);
+}
+.card-header {
+  background: #FAFAFA;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Buttons: smaller, Fluent-flat rather than web-bouncy */
+.btn {
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 6px 14px;
+}
+.btn-danger {
+  /* reserve red for destructive actions only, as used in Data Cleanup */
+  --bs-btn-bg: var(--bs-danger);
+  --bs-btn-border-color: var(--bs-danger);
+  --bs-btn-hover-bg: #A4262C;
+  --bs-btn-hover-border-color: #A4262C;
+}
+
+/* Compact, data-dense tables for inventory/transactions/supplier grids */
+.table {
+  font-size: 12.5px;
+}
+.table > :not(caption) > * > * {
+  padding: 5px 10px;           /* tight rhythm: ~28px row height */
+  vertical-align: middle;
+}
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: #FAFAFA;
+  text-transform: uppercase;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--bs-secondary);
+  border-bottom: 1px solid #C7C7C7;
+  white-space: nowrap;
+}
+/* Add class="num" to <td>/<th> for quantity/currency columns so they
+   right-align and line up vertically — crucial for scanning stock counts */
+.table td.num, .table th.num {
+  text-align: right;
+  font-family: var(--dd-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.table-sm > :not(caption) > * > * { padding: 3px 8px; font-size: 12px; }
+
+/* Sidebar nav, if your base.html uses Bootstrap's nav/list-group for it */
+.nav-link {
+  color: var(--bs-secondary);
+  border-radius: var(--bs-border-radius);
+  font-size: 13px;
+  padding: 8px 10px;
+}
+.nav-link:hover { background: #FAFAFA; color: var(--bs-body-color); }
+.nav-link.active {
+  background: #EBF3FC;
+  color: var(--bs-primary) !important;
+  font-weight: 600;
+}
+
+/* Modals float a bit more than cards — the one place a stronger shadow is earned */
+.modal-content {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12), 0 0 1px rgba(0,0,0,0.10);
+  border-color: var(--bs-border-color);
+}
+
+/* Form controls: focus ring tuned to the accent instead of Bootstrap's default blue */
+.form-control:focus, .form-select:focus {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 2px rgba(15,108,189,0.15);
+}
+
+/* Thin native-feeling scrollbars instead of the default fat webapp ones */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #C7C7C7; border-radius: 5px; border: 2px solid var(--bs-body-bg); }
+::-webkit-scrollbar-thumb:hover { background: #A19F9D; }
